@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English homework</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #FFF9FB;
+      color: #3A2C32;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .header {
+      background-color: #FFFFFF;
+      border: 2px solid #F6DCE5;
+      border-radius: 26px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3A2C32;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #7D5E6A;
+    }
+
+    .exercise {
+      background-color: #FFFFFF;
+      border: 2px solid #F6DCE5;
+      border-radius: 24px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ex-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ex-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #C46D8B;
+    }
+
+    .ex-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #3A2C32;
+    }
+
+    .ex-desc {
+      font-size: 0.98rem;
+      color: #765B66;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-item {
+      background-color: #FFF6F9;
+      border: 1.5px solid #F4D5E0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      line-height: 1.65;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: #3A2C32;
+    }
+
+    select {
+      font: inherit;
+      font-weight: 600;
+      color: #3A2C32;
+      background-color: #FFFFFF;
+      border: 2px solid #EABFD0;
+      border-radius: 10px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    select.ok {
+      border-color: #569E6B;
+      background-color: #EBF7EF;
+      color: #235C34;
+    }
+
+    select.bad {
+      border-color: #D45D79;
+      background-color: #FDECEF;
+      color: #8C253D;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4D3841;
+      background-color: #FFFFFF;
+      border: 2px solid #EABFD0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #FFF0F5;
+      border-color: #D58CA8;
+    }
+
+    .pill-btn.selected {
+      background-color: #FCE2EC;
+      border-color: #C46D8B;
+      color: #6B2740;
+    }
+
+    .pill-btn.ok {
+      background-color: #EBF7EF;
+      border-color: #569E6B;
+      color: #235C34;
+    }
+
+    .pill-btn.bad {
+      background-color: #FDECEF;
+      border-color: #D45D79;
+      color: #8C253D;
+    }
+
+    .mini-box {
+      background-color: #FFF6F9;
+      border-left: 4px solid #DF9BB3;
+      border-radius: 12px;
+      padding: 18px 20px;
+      line-height: 2.05;
+      font-size: 1rem;
+      color: #3A2C32;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .check-btn {
+      background-color: #D97A9B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .check-btn:hover {
+      background-color: #C36284;
+    }
+
+    .result {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #6E4756;
+    }
+
+    .result.good {
+      color: #26693A;
+    }
+
+    .result.mid {
+      color: #9A3B54;
+    }
+
+    @media (max-width: 600px) {
+      .exercise, .header {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>English homework</h1>
+      <p class="subtitle">Complete the five exercises below and click Check after each one.</p>
+    </div>
+
+    <!-- Exercise 1 -->
+    <section class="exercise" id="ex1">
+      <div class="ex-head">
+        <span class="ex-num">Exercise 1</span>
+        <h2 class="ex-title">Phrasal verbs in context</h2>
+        <p class="ex-desc">Choose the right phrasal verb to complete each sentence.</p>
+      </div>
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-text">
+            1. Watching a funny video can quickly
+            <select data-ans="cheer up">
+              <option value="">-- choose --</option>
+              <option value="cheer up">cheer up</option>
+              <option value="clean up">clean up</option>
+              <option value="give up">give up</option>
+            </select>
+            a tired student.
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            2. Let’s
+            <select data-ans="pick up">
+              <option value="">-- choose --</option>
+              <option value="grow up">grow up</option>
+              <option value="pick up">pick up</option>
+              <option value="give up">give up</option>
+            </select>
+            some ice cream and tea on the way home.
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            3. Add a good playlist to
+            <select data-ans="spice up">
+              <option value="">-- choose --</option>
+              <option value="spice up">spice up</option>
+              <option value="clean up">clean up</option>
+              <option value="come up with">come up with</option>
+            </select>
+            your morning walk.
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            4. Coffee or hot chocolate? It’s
+            <select data-ans="up to you">
+              <option value="">-- choose --</option>
+              <option value="give up">give up</option>
+              <option value="up to you">up to you</option>
+              <option value="grow up">grow up</option>
+            </select>
+            .
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            5. Before our guests arrive, we need to
+            <select data-ans="clean up">
+              <option value="">-- choose --</option>
+              <option value="clean up">clean up</option>
+              <option value="cheer up">cheer up</option>
+              <option value="pick up">pick up</option>
+            </select>
+            the kitchen.
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            6. Can you
+            <select data-ans="come up with">
+              <option value="">-- choose --</option>
+              <option value="give up">give up</option>
+              <option value="come up with">come up with</option>
+              <option value="clean up">clean up</option>
+            </select>
+            three ideas for a short talk?
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            7. When I
+            <select data-ans="grow up">
+              <option value="">-- choose --</option>
+              <option value="grow up">grow up</option>
+              <option value="pick up">pick up</option>
+              <option value="spice up">spice up</option>
+            </select>
+            , I want to have two cats.
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            8. Don’t
+            <select data-ans="give up">
+              <option value="">-- choose --</option>
+              <option value="give up">give up</option>
+              <option value="up to you">up to you</option>
+              <option value="clean up">clean up</option>
+            </select>
+            on speaking English—even small steps help.
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="check-btn" onclick="checkEx1()">Check</button>
+        <span class="result" id="res1"></span>
+      </div>
+    </section>
+
+    <!-- Exercise 2 -->
+    <section class="exercise" id="ex2">
+      <div class="ex-head">
+        <span class="ex-num">Exercise 2</span>
+        <h2 class="ex-title">Choose the phrases that fit the presentation</h2>
+        <p class="ex-desc">Select all phrases that belong in a short presentation (some do not fit).</p>
+      </div>
+      <div class="q-item">
+        <div class="options-row" id="ex2Options">
+          <button class="pill-btn" data-fit="yes">Today I’m going to talk about...</button>
+          <button class="pill-btn" data-fit="no">Give me two scoops of ice cream</button>
+          <button class="pill-btn" data-fit="yes">My next point deals with...</button>
+          <button class="pill-btn" data-fit="yes">Well, the thing is...</button>
+          <button class="pill-btn" data-fit="no">Where is the bathroom key?</button>
+          <button class="pill-btn" data-fit="yes">To sum up...</button>
+          <button class="pill-btn" data-fit="no">Pass the salt, please</button>
+          <button class="pill-btn" data-fit="yes">Thank you for listening.</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="check-btn" onclick="checkEx2()">Check</button>
+        <span class="result" id="res2"></span>
+      </div>
+    </section>
+
+    <!-- Exercise 3 -->
+    <section class="exercise" id="ex3">
+      <div class="ex-head">
+        <span class="ex-num">Exercise 3</span>
+        <h2 class="ex-title">What are the speakers talking about?</h2>
+        <p class="ex-desc">Read each short note and pick the matching topic.</p>
+      </div>
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-text">1. “When you touch soft fur and hear a purr, your stress drops in five minutes.”</div>
+          <div class="options-row" data-ans="petting a cat">
+            <button class="pill-btn" data-val="petting a cat">petting a cat</button>
+            <button class="pill-btn" data-val="coffee">coffee</button>
+            <button class="pill-btn" data-val="memes">memes</button>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">2. “Seven or eight hours in bed helps your brain rest and keeps your mood calm.”</div>
+          <div class="options-row" data-ans="good sleep">
+            <button class="pill-btn" data-val="chocolate">chocolate</button>
+            <button class="pill-btn" data-val="good sleep">good sleep</button>
+            <button class="pill-btn" data-val="tea">tea</button>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">3. “Fresh air, green trees, and a fifteen-minute park break clear your head.”</div>
+          <div class="options-row" data-ans="a walk outside">
+            <button class="pill-btn" data-val="watching YouTube">watching YouTube</button>
+            <button class="pill-btn" data-val="a walk outside">a walk outside</button>
+            <button class="pill-btn" data-val="ice cream">ice cream</button>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">4. “Short jokes and silly pictures make everyone laugh during a break.”</div>
+          <div class="options-row" data-ans="funny videos & memes">
+            <button class="pill-btn" data-val="good music">good music</button>
+            <button class="pill-btn" data-val="funny videos & memes">funny videos & memes</button>
+            <button class="pill-btn" data-val="chatting with a friend">chatting with a friend</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="check-btn" onclick="checkEx3()">Check</button>
+        <span class="result" id="res3"></span>
+      </div>
+    </section>
+
+    <!-- Exercise 4 -->
+    <section class="exercise" id="ex4">
+      <div class="ex-head">
+        <span class="ex-num">Exercise 4</span>
+        <h2 class="ex-title">Match the presentation phrases to their parts</h2>
+        <p class="ex-desc">Select the correct function for each phrase.</p>
+      </div>
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-text">
+            1. “The topic of my presentation is ...” →
+            <select data-ans="beginning">
+              <option value="">-- choose --</option>
+              <option value="beginning">Beginning</option>
+              <option value="introducing">Introducing new points</option>
+              <option value="thinking">Giving yourself time to think</option>
+              <option value="summarizing">Summarizing</option>
+            </select>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            2. “My next point deals with ...” →
+            <select data-ans="introducing">
+              <option value="">-- choose --</option>
+              <option value="beginning">Beginning</option>
+              <option value="introducing">Introducing new points</option>
+              <option value="thinking">Giving yourself time to think</option>
+              <option value="summarizing">Summarizing</option>
+            </select>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            3. “Where was I? ... What I mean is ...” →
+            <select data-ans="thinking">
+              <option value="">-- choose --</option>
+              <option value="beginning">Beginning</option>
+              <option value="introducing">Introducing new points</option>
+              <option value="thinking">Giving yourself time to think</option>
+              <option value="summarizing">Summarizing</option>
+            </select>
+          </div>
+        </div>
+        <div class="q-item">
+          <div class="q-text">
+            4. “In conclusion, you can see that ...” →
+            <select data-ans="summarizing">
+              <option value="">-- choose --</option>
+              <option value="beginning">Beginning</option>
+              <option value="introducing">Introducing new points</option>
+              <option value="thinking">Giving yourself time to think</option>
+              <option value="summarizing">Summarizing</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="check-btn" onclick="checkEx4()">Check</button>
+        <span class="result" id="res4"></span>
+      </div>
+    </section>
+
+    <!-- Exercise 5 -->
+    <section class="exercise" id="ex5">
+      <div class="ex-head">
+        <span class="ex-num">Exercise 5</span>
+        <h2 class="ex-title">Fix the mixed-up phrases in the text</h2>
+        <p class="ex-desc">Replace each wrong phrase with a better presentation phrase.</p>
+      </div>
+      <div class="mini-box">
+        <select data-ans="Good morning, everyone.">
+          <option value="">Well / Right / So.</option>
+          <option value="Good morning, everyone.">Good morning, everyone.</option>
+          <option value="Thank you for listening.">Thank you for listening.</option>
+        </select>
+        Good sleep is one of the easiest ways to cheer up.
+        Many people forget how much a calm evening helps their energy.
+        <select data-ans="Now we’re going to look at">
+          <option value="">To sum up,</option>
+          <option value="Now we’re going to look at">Now we’re going to look at</option>
+          <option value="Good afternoon, everyone.">Good afternoon, everyone.</option>
+        </select>
+        how small habits change your mood.
+        First, you can clean up your desk and pick up some herbal tea.
+        <select data-ans="My next point deals with">
+          <option value="">I’d be glad to answer any questions.</option>
+          <option value="My next point deals with">My next point deals with</option>
+          <option value="Thank you for listening.">Thank you for listening.</option>
+        </select>
+        how to spice up a boring night without screens.
+        You can come up with a short playlist, pet a cat, or read two pages.
+        <select data-ans="What I mean is,">
+          <option value="">Finally,</option>
+          <option value="What I mean is,">What I mean is,</option>
+          <option value="The topic of my presentation is">The topic of my presentation is</option>
+        </select>
+        even when you grow up, simple routines still matter.
+        When you rest well, you don’t give up on hard tasks so fast.
+        <select data-ans="In conclusion, you can see that">
+          <option value="">Where was I?</option>
+          <option value="In conclusion, you can see that">In conclusion, you can see that</option>
+          <option value="Moving on to">Moving on to</option>
+        </select>
+        good sleep is essential for a happy day.
+        <select data-ans="Thank you for listening.">
+          <option value="">Well / Right / So.</option>
+          <option value="Thank you for listening.">Thank you for listening.</option>
+          <option value="Let’s move on to">Let’s move on to</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="check-btn" onclick="checkEx5()">Check</button>
+        <span class="result" id="res5"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Toggle pill buttons in Ex 2 (multi-select)
+    document.querySelectorAll("#ex2Options .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.remove("ok", "bad");
+        btn.classList.toggle("selected");
+      });
+    });
+
+    // Toggle pill buttons in Ex 3 (single-select per row)
+    document.querySelectorAll("#ex3 .options-row").forEach((row) => {
+      row.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("selected", "ok", "bad"));
+          btn.classList.add("selected");
+        });
+      });
+    });
+
+    function setResult(id, score, total) {
+      const el = document.getElementById(id);
+      el.textContent = `${score} / ${total} correct`;
+      el.className = "result " + (score === total ? "good" : "mid");
+    }
+
+    function checkEx1() {
+      const selects = document.querySelectorAll("#ex1 select");
+      let score = 0;
+      selects.forEach((sel) => {
+        sel.classList.remove("ok", "bad");
+        if (sel.value === sel.dataset.ans) {
+          sel.classList.add("ok");
+          score++;
+        } else {
+          sel.classList.add("bad");
+        }
+      });
+      setResult("res1", score, selects.length);
+    }
+
+    function checkEx2() {
+      const btns = document.querySelectorAll("#ex2Options .pill-btn");
+      let score = 0;
+      let total = 0;
+      btns.forEach((btn) => {
+        btn.classList.remove("ok", "bad");
+        const shouldSelect = btn.dataset.fit === "yes";
+        const isSelected = btn.classList.contains("selected");
+        if (shouldSelect) total++;
+        if (isSelected && shouldSelect) {
+          btn.classList.add("ok");
+          score++;
+        } else if (isSelected && !shouldSelect) {
+          btn.classList.add("bad");
+        }
+      });
+      setResult("res2", score, total);
+    }
+
+    function checkEx3() {
+      const rows = document.querySelectorAll("#ex3 .options-row");
+      let score = 0;
+      rows.forEach((row) => {
+        const ans = row.dataset.ans;
+        const selected = row.querySelector(".pill-btn.selected");
+        row.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("ok", "bad"));
+        if (selected) {
+          if (selected.dataset.val === ans) {
+            selected.classList.add("ok");
+            score++;
+          } else {
+            selected.classList.add("bad");
+          }
+        }
+      });
+      setResult("res3", score, rows.length);
+    }
+
+    function checkEx4() {
+      const selects = document.querySelectorAll("#ex4 select");
+      let score = 0;
+      selects.forEach((sel) => {
+        sel.classList.remove("ok", "bad");
+        if (sel.value === sel.dataset.ans) {
+          sel.classList.add("ok");
+          score++;
+        } else {
+          sel.classList.add("bad");
+        }
+      });
+      setResult("res4", score, selects.length);
+    }
+
+    function checkEx5() {
+      const selects = document.querySelectorAll("#ex5 select");
+      let score = 0;
+      selects.forEach((sel) => {
+        sel.classList.remove("ok", "bad");
+        if (sel.value === sel.dataset.ans) {
+          sel.classList.add("ok");
+          score++;
+        } else {
+          sel.classList.add("bad");
+        }
+      });
+      setResult("res5", score, selects.length);
+    }
+  </script>
+</body>
+</html>
